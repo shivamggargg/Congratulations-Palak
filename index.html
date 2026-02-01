@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Congratulations Palak 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #c3f0ff, #fff6d5);
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+      width: 340px;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 15px;
+      margin-bottom: 30px;
+      color: #555;
+    }
+
+    .buttons {
+      position: relative;
+      height: 90px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 15px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    #proudBtn {
+      background: #28c76f;
+      color: white;
+    }
+
+    #mehBtn {
+      background: #e0e0e0;
+      position: absolute;
+      left: 130px;
+      top: 0;
+    }
+
+    #celebrate {
+      display: none;
+      margin-top: 25px;
+    }
+
+    #celebrate img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    #message {
+      margin-top: 12px;
+      font-size: 14px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>🎊 Congratulations Palak!</h1>
+    <p>5 years of CA — discipline, consistency & grind.<br>
+       That’s seriously impressive 👏</p>
+
+    <div class="buttons">
+      <button id="proudBtn">I’m Proud of You 💛</button>
+      <button id="mehBtn">It’s nothing 😏</button>
+    </div>
+
+    <div id="celebrate">
+      <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" />
+      <div id="message">
+        Hard work like this deserves to be celebrated.  
+        You earned every bit of it 🎉
+                                -SG❤️
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const mehBtn = document.getElementById("mehBtn");
+    const proudBtn = document.getElementById("proudBtn");
+    const celebrate = document.getElementById("celebrate");
+    const buttonsBox = document.querySelector(".buttons");
+
+    function moveMeh() {
+      const maxX = buttonsBox.clientWidth - mehBtn.offsetWidth;
+      const maxY = buttonsBox.clientHeight - mehBtn.offsetHeight;
+
+      mehBtn.style.left = Math.random() * maxX + "px";
+      mehBtn.style.top = Math.random() * maxY + "px";
+    }
+
+    // Desktop
+    mehBtn.addEventListener("mouseover", moveMeh);
+
+    // Mobile
+    mehBtn.addEventListener("touchstart", moveMeh);
+    buttonsBox.addEventListener("touchstart", moveMeh);
+
+    proudBtn.addEventListener("click", () => {
+      celebrate.style.display = "block";
+    });
+  </script>
+
+</body>
+</html>
